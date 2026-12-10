@@ -1,6 +1,6 @@
 import { Injectable, signal, computed } from '@angular/core';
 import { HttpClient, HttpInterceptorFn } from '@angular/common/http';
-export const API = 'http://localhost:5000';
+export const API = 'http://milibreria-api.runasp.net/';
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const t = localStorage.getItem('token');
   return next(t ? req.clone({ setHeaders: { Authorization: `Bearer ${t}` } }) : req);
